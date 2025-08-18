@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API Test</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        button { padding: 10px 20px; margin: 10px; }
+        #output { background: #f5f5f5; padding: 15px; margin-top: 20px; border-radius: 5px; }
+        .success { color: green; }
+        .error { color: red; }
+    </style>
+</head>
+<body>
+    <h1>API Connectivity Test</h1>
+    
+    <button onclick="testConnection()">Test API Connection</button>
+    <button onclick="testRegistration()">Test Registration</button>
+    
+    <div id="output"></div>
+    
+    <script>
+        const API_BASE = 'http://localhost/matrimonial_app/public/api/';
+        const output = document.getElementById('output');
+        
+        function log(message, isError = false) {
+            const div = document.createElement('div');
+            div.className = isError ? 'error' : 'success';
+            div.textContent = new Date().toLocaleTimeString() + ': ' + message;
+            output.appendChild(div);
+        }
+        
+        async function testConnection() {
+            log('Testing API connection...');
+            try {
+                const response = await fetch(API_BASE + 'test', {
+                    method: 'GET',
+                    headers: {
+                        'Accept': 'application/json',
+                        'Content-Type': 'application/json'
+                    }
+                });
+                
+                const data = await response.json();
+                log('✅ API Connection successful: ' + JSON.stringify(data));
+            } catch (error) {
+                log('❌ API Connection failed: ' + error.message, true);
+            }
+        }
+        
+        async function testRegistration() {
+            log('Testing registration...');
+            const userData = {
+                name: 'Test User ' + Date.now(),
+                email: 'test' + Date.now() + '@example.com',
+                mobile: '987654321' + Math.floor(Math.random() * 10),
+                password: 'password123',
+                password_confirmation: 'password123'
+            };
+            
+            try {
+                const response = await fetch(API_BASE + 'register', {
+                    method: 'POST',
+                    headers: {
+                        'Accept': 'application/json',
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(userData)
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok) {
+                    log('✅ Registration successful: ' + JSON.stringify(data));
+                } else {
+                    log('❌ Registration failed: ' + JSON.stringify(data), true);
+                }
+            } catch (error) {
+                log('❌ Registration request failed: ' + error.message, true);
+            }
+        }
+    </script>
+</body>
+</html>
