@@ -1,2 +1,27 @@
-*.log
+# Laravel & PHP
+/vendor/
+/node_modules/
+npm-debug.log
+yarn-error.log
 
+# Laravel specific
+/public/storage
+/storage/*.key
+.env
+.env.backup
+Homestead.yaml
+Homestead.json
+/.vscode/
+/.idea/
+/.phpunit.result.cache
+
+# Cache & logs
+/storage/logs/*
+/storage/framework/cache/*
+/storage/framework/sessions/*
+/storage/framework/views/*
+/bootstrap/cache/*.php
+
+# OS generated files
+.DS_Store
+Thumbs.db
