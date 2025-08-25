@@ -72,4 +72,13 @@ class ProfileController extends Controller
             'token' => 'dummy_token_' . $profile->id // Replace with actual token generation
         ], 200);
     }
+
+    public function test()
+    {
+        return response()->json([
+            'message' => 'API connection successful!',
+            'timestamp' => now(),
+            'server' => 'Laravel Backend'
+        ], 200);
+    }
 }
