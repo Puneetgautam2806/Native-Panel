@@ -4,6 +4,8 @@ namespace App\Services;
 
 use App\Models\Profile;
 use Carbon\Carbon;
+use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\Log;
 
 class OtpService
 {
@@ -21,8 +23,14 @@ class OtpService
             ];
         }
 
-        // Generate 6-digit OTP
-        $otp = sprintf("%06d", mt_rand(100000, 999999));
+        // For development - use fixed OTP to make testing easier
+        if (env('APP_ENV') === 'local' || env('APP_DEBUG') === true) {
+            $otp = '123456';
+            Log::info("Development OTP for {$profile->mobile}: {$otp}");
+        } else {
+            // Generate random 6-digit OTP for production
+            $otp = sprintf("%06d", mt_rand(100000, 999999));
+        }
         
         // Set OTP expiration (10 minutes from now)
         $expiresAt = Carbon::now()->addMinutes(10);
@@ -33,13 +41,14 @@ class OtpService
             'otp_expires_at' => $expiresAt,
         ]);
         
-        // Send OTP via SMS
-        $this->sendOtpSms($profile->mobile, $otp);
+        // Send OTP via Email (instead of SMS)
+        $this->sendOtpEmail($profile, $otp);
         
         return [
             'success' => true,
-            'message' => 'OTP sent successfully',
+            'message' => 'OTP sent to your email address',
             'expires_at' => $expiresAt->toISOString(),
+            'development_otp' => env('APP_DEBUG') ? $otp : null, // Show OTP in debug mode
         ];
     }
     
@@ -84,42 +93,52 @@ class OtpService
     }
     
     /**
-     * Send OTP via SMS (placeholder - integrate with SMS service)
+     * Send OTP via Email (Free alternative to SMS)
+     */
+    public function sendOtpEmail(Profile $profile, $otp)
+    {
+        try {
+            $email = $profile->email;
+            $mobile = $profile->mobile;
+            $name = $profile->name;
+            
+            Log::info("Sending Email OTP to: {$email} for mobile: {$mobile}");
+            
+            // Send OTP via email using Laravel Mail
+            Mail::raw(
+                "Hello {$name},\n\n" .
+                "Your OTP code for mobile verification is: {$otp}\n\n" .
+                "This code is valid for 10 minutes.\n\n" .
+                "Mobile Number: {$mobile}\n\n" .
+                "If you didn't request this code, please ignore this email.\n\n" .
+                "Best regards,\n" .
+                "Matrimonial App Team",
+                function ($message) use ($email, $name) {
+                    $message->to($email, $name)
+                           ->subject('Your OTP Code - Mobile Verification');
+                }
+            );
+            
+            Log::info("Email OTP sent successfully to: {$email}");
+            return true;
+            
+        } catch (\Exception $e) {
+            Log::error("Failed to send email OTP: " . $e->getMessage());
+            
+            // Fallback to logging OTP for development
+            Log::info("FALLBACK - OTP for {$profile->mobile}: {$otp}");
+            return false;
+        }
+    }
+    
+    /**
+     * Legacy SMS method (kept for reference)
      */
     public function sendOtpSms($mobile, $otp)
     {
-        // Here you would integrate with SMS service like Twilio, MSG91, etc.
-        // For development, you can log the OTP or return it
-        
-        \Log::info("OTP for {$mobile}: {$otp}");
-        
-        // Example with cURL for SMS service (replace with your SMS provider)
-        /*
-        $message = "Your OTP code is: {$otp}. Valid for 5 minutes.";
-        
-        $curl = curl_init();
-        curl_setopt_array($curl, [
-            CURLOPT_URL => "YOUR_SMS_PROVIDER_URL",
-            CURLOPT_RETURNTRANSFER => true,
-            CURLOPT_POST => true,
-            CURLOPT_POSTFIELDS => json_encode([
-                'to' => $mobile,
-                'message' => $message,
-                // other required fields for your SMS provider
-            ]),
-            CURLOPT_HTTPHEADER => [
-                'Content-Type: application/json',
-                'Authorization: Bearer YOUR_API_KEY'
-            ],
-        ]);
-        
-        $response = curl_exec($curl);
-        curl_close($curl);
-        
-        return $response;
-        */
-        
-        // For now, return success for development
+        // This method is now replaced by sendOtpEmail
+        // Keeping for reference in case SMS is needed later
+        Log::info("SMS OTP (not sent) for {$mobile}: {$otp}");
         return true;
     }
     

@@ -12,7 +12,7 @@
                 </div>
                 <div class="card-body">
 
-                    {{-- Row 1: Profi le Picture --}}
+                    {{-- Row 1: Profi le Picture --}}   
                     <div class="row mb-4">
                         <div class="col-md-12 d-flex flex-column align-items-center">
                             <div class="profile-picture-container mb-3">

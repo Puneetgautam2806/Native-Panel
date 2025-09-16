@@ -10,10 +10,10 @@ class MenuController extends Controller
     public function index()
     {
         $menus = LinkTbl::with('parent', 'children')
-            ->orderBy('order')
+            ->orderBy('id', 'asc')
             ->get();
         
-        return view('admin.menus.index', compact('menus'));
+        return view('menus.list', compact('menus'));
     }
     
     public function create()
@@ -22,25 +22,29 @@ class MenuController extends Controller
             ->orWhereNull('parent_id')
             ->get();
         
-        return view('admin.menus.create', compact('parentMenus'));
+        return view('menus.create', compact('parentMenus'));
     }
     
-    public function store(Request $request)
+     public function store(Request $request)
     {
-        $request->validate([
+        $validated = $request->validate([
             'menu_name' => 'required|string|max:255',
-            'path' => 'nullable|string|max:255',
-            'icon' => 'nullable|string|max:255',
-            'order' => 'required|integer',
-            'is_parent' => 'boolean',
-            'display' => 'boolean',
-            'parent_id' => 'nullable|exists:linktbl,id'
+            'path'      => 'nullable|string|max:255',
+            'is_parent' => 'nullable|boolean',
+            'icon'      => 'nullable|string|max:255',
+            'order'     => 'nullable|integer',
+            'display'   => 'required|boolean',
+            'parent_id' => 'nullable|exists:linktbl,id', // adjust if table name is different
         ]);
-        
-        LinkTbl::create($request->all());
-        
+
+        // If checkbox not ticked, set is_parent = 0
+        $validated['is_parent'] = $request->has('is_parent') ? 1 : 0;
+
+        // Save into DB
+        LinkTbl::create($validated);
+
         return redirect()->route('menus.index')
-            ->with('success', 'Menu created successfully');
+                         ->with('success', 'Menu created successfully!');
     }
     
     public function edit(LinkTbl $menu)
@@ -50,7 +54,7 @@ class MenuController extends Controller
             ->orWhereNull('parent_id')
             ->get();
         
-        return view('admin.menus.edit', compact('menu', 'parentMenus'));
+        return view('menus.edit', compact('menu', 'parentMenus'));
     }
     
     public function update(Request $request, LinkTbl $menu)
@@ -75,7 +79,7 @@ class MenuController extends Controller
     {
         $menu->delete();
         
-        return redirect()->route('menus.index')
+        return redirect()->route('menus.list')
             ->with('success', 'Menu deleted successfully');
     }
 }
