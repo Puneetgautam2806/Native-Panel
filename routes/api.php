@@ -8,8 +8,8 @@ use App\Http\Controllers\Api\ProfileController;
 Route::prefix('auth')->group(function () {
     Route::post('/register', [ProfileController::class, 'register']);
     Route::post('/login', [ProfileController::class, 'login']);
-    Route::post('/send-otp', [ProfileController::class, 'sendOtp']);
-    Route::post('/verify-otp', [ProfileController::class, 'verifyOtp']);
+    // Route::post('/send-otp', [ProfileController::class, 'sendOtp']);
+    // Route::post('/verify-otp', [ProfileController::class, 'verifyOtp']);
     Route::get('/test', [ProfileController::class, 'test']);
 });
 

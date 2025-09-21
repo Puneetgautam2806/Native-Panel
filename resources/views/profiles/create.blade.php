@@ -1,179 +1,121 @@
 @extends('master_layout');
-@section('title', 'Create User')
+@section('title', 'Create Profiles')
+
+
 @section('content')
-<div class="container-xxl flex-grow-1 container-p-y">
-    <form action="{{ route('users.store') }}" method="POST" enctype="multipart/form-data">
-    @csrf
-    <div class="row">
-        <div class="col-xl">
-            <div class="card mb-6">
-                <div class="card-header d-flex justify-content-between align-items-center">
-                    <h4 class="mb-0">Create User</h4>
-                </div>
-                <div class="card-body">
+<div class="container">
+    <h2>Create Profile</h2>
+    <form action="{{ route('profiles.store') }}" method="POST" enctype="multipart/form-data">
+        @csrf
 
-                    {{-- Row 1: Profi le Picture --}}
-                    <div class="row mb-4">
-                        <div class="col-md-12 d-flex flex-column align-items-center">
-                            <div class="profile-picture-container mb-3">
-                                <img id="preview" src="{{ asset('assets/img/avatars/default-avatar.png') }}" alt="Profile Picture Preview" class="profile-picture-preview" />
-                            </div>
-                            <div class="profile-picture-upload">
-                                <label class="form-label" for="profile_picture">Profile Picture</label>
-                                <input type="file" class="form-control @error('profile_picture') is-invalid @enderror" name="profile_picture" id="profile_picture" accept="image/*" onchange="previewImage(this)" />
-                                @error('profile_picture')
-                                    <div class="invalid-feedback">{{ $message }}</div>
-                                @enderror
-                            </div>
-                        </div>
-                    </div>
-
-                    {{-- Row 2: email + Password --}}
-                    <div class="row mb-4">
-                      <div class="col-md-6">
-                            <label class="form-label" for="email">Email</label>
-                            <div class="input-group input-group-merge">
-                                <input type="text" id="email" class="form-control @error('email') is-invalid @enderror" name="email" placeholder="Please Provide your Email" required value="{{ old('email') }}" />
-                                @error('email')
-                                    <div class="invalid-feedback">{{ $message }}</div>
-                                @enderror
-                                <span class="input-group-text">@example.com</span>
-                            </div>
-                            <div class="form-text">You can use letters, numbers & periods</div>
-                        </div>
-                        
-                        <div class="col-md-6">
-                            <label class="form-label" for="password">Password</label>
-                            <div class="input-group input-group-merge">
-                                <input type="password" class="form-control @error('password') is-invalid @enderror" name="password" id="password" placeholder="Please Provide User Password" required />
-                                @error('password')
-                                    <div class="invalid-feedback">{{ $message }}</div>
-                                @enderror
-                                <span class="input-group-text"><span class="fa fa-eye"></span></span>
-                            </div>
-                        </div>
-                    </div>
-
-                    {{-- Row 2: Name + User Type --}}
-                    <div class="row mb-4">
-                        <div class="col-md-6">
-                            <label class="form-label" for="name">Name</label>
-                            <input type="text" class="form-control @error('name') is-invalid @enderror" name="name" id="name" placeholder="Please Provide User Name" required value="{{ old('name') }}" />
-                            @error('name')
-                                <div class="invalid-feedback">{{ $message }}</div>
-                            @enderror
-                        </div>
-                        <div class="col-md-6">
-                            <label class="form-label" for="user_type">User Type</label>
-                            <select class="form-select @error('user_type') is-invalid @enderror" name="user_type" id="user_type" required>
-                                <option>Select User</option>
-                                <option value="s_admin" {{ old('user_type') == 's_admin' ? 'selected' : '' }}>Super Admin</option>
-                                <option value="admin" {{ old('user_type') == 'admin' ? 'selected' : '' }}>Admin</option>
-                                <option value="user" {{ old('user_type') == 'user' ? 'selected' : '' }}>User</option>
-                            </select>
-                            @error('user_type')
-                                <div class="invalid-feedback">{{ $message }}</div>
-                            @enderror
-                        </div>
-                    </div>
-
-                    {{-- Row 3: mobile +  Department --}}
-                    <div class="row mb-4">
-                        <div class="col-md-6">
-                            <label class="form-label" for="mobile">Mobile</label>
-                            <input type="text" class="form-control @error('mobile') is-invalid @enderror" name="mobile" id="mobile" placeholder="Please Provide User Name" required value="{{ old('mobile') }}" />
-                            @error('mobile')
-                                <div class="invalid-feedback">{{ $message }}</div>
-                            @enderror
-                        </div>
-                        <div class="col-md-6">
-                            <label class="form-label" for="department">Department</label>
-                            <select class="form-select @error('department') is-invalid @enderror" name="department" id="department" required>
-                                <option>Select Department</option>
-                                <option value="HR" {{ old('department') == 'HR' ? 'selected' : '' }}>HR</option>
-                                <option value="Admin" {{ old('department') == 'Admin' ? 'selected' : '' }}>Admin</option>
-                                <option value="User" {{ old('department') == 'User' ? 'selected' : '' }}>User</option>
-                            </select>
-                            @error('department')
-                                <div class="invalid-feedback">{{ $message }}</div>
-                            @enderror
-                        </div>
-                    </div>
-
-                    {{-- Row 4: Status --}}
-                    <div class="mb-4">
-                        <label class="form-label d-block" for="status">Status</label>
-                        <div class="form-check form-check-inline mt-2">
-                            <input class="form-check-input @error('status') is-invalid @enderror" type="radio" name="status" id="status1" value="1" {{ old('status') == '1' ? 'checked' : '' }}>
-                            <label class="form-check-label" for="status1">Active</label>
-                        </div>
-                        <div class="form-check form-check-inline">
-                            <input class="form-check-input @error('status') is-invalid @enderror" type="radio" name="status" id="status2" value="2" {{ old('status') == '2' ? 'checked' : '' }}>
-                            <label class="form-check-label" for="status2">In-Active</label>
-                        </div>
-                        @error('status')
-                            <div class="invalid-feedback d-block">{{ $message }}</div>
-                        @enderror
-                    </div>
-
-                    {{-- Row 5: Remarks --}}
-                    <div class="mb-4">
-                        <label class="form-label" for="basic-default-message">Remark</label>
-                        <textarea id="basic-default-message" class="form-control" name="remark" placeholder="Hi, Do you have a Remarks?"></textarea>
-                    </div>
-
-                    <input type="submit" name="submit" value="Create" class="btn btn-primary" />
-
-                </div>
+        {{-- Personal Info --}}
+        <h4>Personal Information</h4>
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <label>First Name</label>
+                <input type="text" name="first_name" class="form-control" required>
+            </div>
+            <div class="col-md-6 mb-3">
+                <label>Last Name</label>
+                <input type="text" name="last_name" class="form-control">
+            </div>
+            <div class="col-md-6 mb-3">
+                <label>Email</label>
+                <input type="email" name="email" class="form-control" required>
+            </div>
+            <div class="col-md-6 mb-3">
+                <label>Mobile</label>
+                <input type="text" name="mobile" class="form-control" required>
+            </div>
+            <div class="col-md-6 mb-3">
+                <label>Password</label>
+                <input type="password" name="password" class="form-control" required>
+            </div>
+            <div class="col-md-6 mb-3">
+                <label>Confirm Password</label>
+                <input type="password" name="password_confirmation" class="form-control" required>
+            </div>
+            <div class="col-md-6 mb-3">
+                <label>Date of Birth</label>
+                <input type="date" name="date_of_birth" class="form-control">
+            </div>
+            <div class="col-md-6 mb-3">
+                <label>Gender</label>
+                <select name="gender" class="form-control">
+                    <option value="">-- Select Gender --</option>
+                    <option value="male">Male</option>
+                    <option value="female">Female</option>
+                    <option value="other">Other</option>
+                </select>
+            </div>
+            <div class="col-md-6 mb-3">
+                <label>Religion</label>
+                <input type="text" name="religion" class="form-control">
+            </div>
+            <div class="col-md-6 mb-3">
+                <label>Caste</label>
+                <input type="text" name="caste" class="form-control">
+            </div>
+            <div class="col-md-6 mb-3">
+                <label>Mother Tongue</label>
+                <input type="text" name="mother_tongue" class="form-control">
+            </div>
+            <div class="col-md-6 mb-3">
+                <label>Marital Status</label>
+                <input type="text" name="marital_status" class="form-control" value="single">
             </div>
         </div>
-    </div>
-</form>
+
+        {{-- Location --}}
+        <h4>Location</h4>
+        <div class="row">
+            <div class="col-md-4 mb-3"><label>Country</label><input type="text" name="country" class="form-control"></div>
+            <div class="col-md-4 mb-3"><label>State</label><input type="text" name="state" class="form-control"></div>
+            <div class="col-md-4 mb-3"><label>City</label><input type="text" name="city" class="form-control"></div>
+            <div class="col-md-6 mb-3"><label>Address</label><input type="text" name="address" class="form-control"></div>
+            <div class="col-md-6 mb-3"><label>Pincode</label><input type="text" name="pincode" class="form-control"></div>
+        </div>
+
+        {{-- Education & Career --}}
+        <h4>Education & Career</h4>
+        <div class="row">
+            <div class="col-md-6 mb-3"><label>Education</label><input type="text" name="education" class="form-control"></div>
+            <div class="col-md-6 mb-3"><label>Occupation</label><input type="text" name="occupation" class="form-control"></div>
+            <div class="col-md-6 mb-3"><label>Company</label><input type="text" name="company" class="form-control"></div>
+            <div class="col-md-6 mb-3"><label>Annual Income</label><input type="number" step="0.01" name="annual_income" class="form-control"></div>
+        </div>
+
+        {{-- Physical Info --}}
+        <h4>Physical Information</h4>
+        <div class="row">
+            <div class="col-md-4 mb-3"><label>Height</label><input type="text" name="height" class="form-control"></div>
+            <div class="col-md-4 mb-3"><label>Weight</label><input type="text" name="weight" class="form-control"></div>
+            <div class="col-md-4 mb-3"><label>Complexion</label><input type="text" name="complexion" class="form-control"></div>
+        </div>
+
+        {{-- Family Info --}}
+        <h4>Family Information</h4>
+        <div class="row">
+            <div class="col-md-6 mb-3"><label>Father's Name</label><input type="text" name="father_name" class="form-control"></div>
+            <div class="col-md-6 mb-3"><label>Mother's Name</label><input type="text" name="mother_name" class="form-control"></div>
+            <div class="col-md-4 mb-3"><label>Siblings</label><input type="number" name="siblings" class="form-control"></div>
+            <div class="col-md-4 mb-3"><label>Family Type</label><input type="text" name="family_type" class="form-control"></div>
+            <div class="col-md-4 mb-3"><label>Family Status</label><input type="text" name="family_status" class="form-control"></div>
+        </div>
+
+        {{-- Profile Media --}}
+        <h4>Profile Media</h4>
+        <div class="row">
+            <div class="col-md-6 mb-3"><label>Profile Image</label><input type="file" name="profile_image" class="form-control"></div>
+            <div class="col-md-6 mb-3"><label>Photos</label><input type="file" name="photos[]" class="form-control" multiple></div>
+        </div>
+
+        {{-- About --}}
+        <h4>About</h4>
+        <div class="mb-3"><label>About Me</label><textarea name="about_me" class="form-control" rows="3"></textarea></div>
+        <div class="mb-3"><label>Partner Preferences</label><textarea name="partner_preferences" class="form-control" rows="3"></textarea></div>
+
+        <button type="submit" class="btn btn-primary">Save Profile</button>
+    </form>
 </div>
-
-@push('scripts')
-<script>
-    function previewImage(input) {
-        var preview = document.getElementById('preview');
-        if (input.files && input.files[0]) {
-            var reader = new FileReader();
-            
-            reader.onload = function(e) {
-                preview.src = e.target.result;
-            }
-            
-            reader.readAsDataURL(input.files[0]);
-        } else {
-            preview.src = '{{ asset("assets/img/avatars/default-avatar.png") }}';
-        }
-    }
-</script>
-
-<style>
-    .profile-picture-container {
-        width: 200px;
-        height: 200px;
-        overflow: hidden;
-        border: 2px solid #ddd;
-        border-radius: 8px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        background-color: #f8f9fa;
-    }
-    
-    .profile-picture-preview {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-    }
-    
-    .profile-picture-upload {
-        width: 100%;
-        max-width: 400px;
-        margin-top: 10px;
-    }
-</style>
-@endpush
-
 @endsection

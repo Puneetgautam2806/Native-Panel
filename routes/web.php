@@ -4,6 +4,7 @@ use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Auth;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\MenuController;
+use App\Http\Controllers\ProfileController;
 
 // Public routes (no middleware needed)
 Route::get('/', function () {
@@ -39,6 +40,12 @@ Route::middleware('validuser')->group(function () {
     Route::put('/menus/{menu}', [MenuController::class, 'update'])->name('menus.update');
     Route::delete('/menus/{menu}', [MenuController::class, 'destroy'])->name('menus.destroy');
     Route::post('/menus', [MenuController::class, 'store'])->name('menus.store');
+
+    // Profile management routes
+Route::get('/profiles/list', [ProfileController::class, 'index'])->name('profiles.index'); // listing
+Route::get('/profiles/create', [ProfileController::class, 'create'])->name('profiles.create'); // form
+Route::post('/profiles', [ProfileController::class, 'store'])->name('profiles.store'); // save
+
 
 }); 
 
