@@ -325,13 +325,13 @@ public function register(Request $request)
     /**
      * API connection test
      */
-    // public function test()
-    // {
-    //     return response()->json([
-    //         'success' => true,
-    //         'message' => 'API connection successful!',
-    //         'timestamp' => now(),
-    //         'server' => 'Laravel Backend'
-    //     ], 200);
-    // }
+    public function test()
+    {
+        return response()->json([
+            'success' => true,
+            'message' => 'API connection successful!',
+            'timestamp' => now(),
+            'server' => 'Laravel Backend'
+        ], 200);
+    }
 }
