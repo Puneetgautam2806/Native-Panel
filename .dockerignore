@@ -1,0 +1,10 @@
+.git
+.gitignore
+node_modules
+vendor
+storage
+.env
+npm-debug.log
+yarn-error.log
+.vscode
+.idea
