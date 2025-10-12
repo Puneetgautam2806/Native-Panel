@@ -117,7 +117,7 @@ class ProfileController extends Controller
     }
 
     /**
-     * Remove the specified profile from storage.
+     * Remove the specified profile from storage.dfsdfsdfsfdfd
      */
     public function destroy(Profile $profile)
     {

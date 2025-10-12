@@ -2,9 +2,9 @@
     "$schema": "https://json.schemastore.org/package.json",
     "private": true,
     "type": "module",
-    "scripts": {
-        "build": "vite build",
-        "dev": "vite"
+   "scripts": {
+    "build": "npx vite build",
+    "dev": "npx vite"
     },
     "devDependencies": {
         "@tailwindcss/vite": "^4.0.0",

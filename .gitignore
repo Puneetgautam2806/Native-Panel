@@ -1,38 +1,5 @@
-# Laravel & PHP
-/node_modules/
-npm-debug.log
-yarn-error.log
+
 
 # Environment & config files
 .env
-.env.backup
-Homestead.yaml
-Homestead.json
 
-# IDE / editor files
-/.vscode/
-/.idea/
-
-# PHPUnit cache
-.phpunit.result.cache
-
-# Laravel storage & cache (ignored for GitHub, will exist on server)
-public/storage
-storage/*.key
-storage/logs/*
-storage/framework/cache/*
-storage/framework/sessions/*
-storage/framework/views/*
-bootstrap/cache/*.php
-
-# OS generated files
-.DS_Store
-Thumbs.db
-
-# Optional: lock files
-composer.lock
-package-lock.json
-yarn.lock
-
-# Do NOT ignore vendor here if you want GitHub Actions to upload it
-# vendor/
