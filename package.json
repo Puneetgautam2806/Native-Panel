@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "prebuild": "chmod +x node_modules/.bin/vite || true",
+    "prebuild": "mkdir -p storage/framework/views storage/framework/cache storage/logs bootstrap/cache && chmod -R 777 storage bootstrap/cache && chmod +x node_modules/.bin/vite || true",
     "build": "npx vite build",
     "dev": "npx vite"
   },
